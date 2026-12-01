@@ -1,0 +1,78 @@
+
+name: Build and sync WordPress Web Components
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-sync
+  cancel-in-progress: false
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Web Components
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build WordPress Web Components
+        run: npm run build:wordpress
+
+      - name: Verify generated files
+        run: |
+          test -s dist-wordpress/swissunihockey-webcomponents.js
+          test -s dist-wordpress/swissunihockey-webcomponents.css
+          ls -lh dist-wordpress/
+
+      - name: Checkout WordPress Plugin
+        uses: actions/checkout@v4
+        with:
+          repository: swissunihockey/SwissunihockeyWordpressPlugin
+          ref: master
+          token: ${{ secrets.WORDPRESS_REPO_TOKEN }}
+          path: wordpress-plugin
+
+      - name: Update WordPress assets
+        run: |
+          mkdir -p wordpress-plugin/swissunihockey/assets
+
+          cp dist-wordpress/swissunihockey-webcomponents.js \
+            wordpress-plugin/swissunihockey/assets/
+
+          cp dist-wordpress/swissunihockey-webcomponents.css \
+            wordpress-plugin/swissunihockey/assets/
+
+      - name: Commit and push updated assets
+        working-directory: wordpress-plugin
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add swissunihockey/assets/swissunihockey-webcomponents.js
+          git add swissunihockey/assets/swissunihockey-webcomponents.css
+
+          if git diff --cached --quiet; then
+            echo "No changes to WordPress assets."
+            exit 0
+          fi
+
+          git commit -m "Update Web Components from ${GITHUB_SHA:0:7}"
+          git push origin master
