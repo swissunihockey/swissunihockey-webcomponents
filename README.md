@@ -215,17 +215,17 @@ Zeigt die aktuelle Rangliste einer Liga oder Gruppe an.
 
 **<u>Vorlage</u>**
 ```js
-<uniho-league-games 
+<uniho-ranking
     team-id="TEAM_ID"
     season="Jahr in dem die Saison beginnt">
 <uniho-league-games>
 ```
 **<u>Beispiel</u>**
 ```js
-<uniho-league-games
+<uniho-ranking
     team-id="429494"
     season="2025">
-</uniho-league-games>
+</uniho-ranking>
 ```
 
 Oder

@@ -337,31 +337,69 @@ export function UnihoLeagueGames(props: {
     )
 }
 
+
 type RankingProps = {
-  season?: string
-  league?: string
-  gameClass?: string
-  group?: string
-  view?: string
+    teamId?: string
+    season?: string
+    league?: string
+    gameClass?: string
+    group?: string
+    view?: string
 }
 
 export function UnihoRanking(props: RankingProps) {
-  const { data, error } = useSwissData<SwissTableResponse>('/rankings', {
-    season: props.season,
-    league: props.league,
-    game_class: props.gameClass,
-    group: props.group,
-    view: props.view || 'full',
-  })
+    // Teamzuordnung laden, wenn notwendige Parameter fehlen
+    const needsAssignment =
+        !!props.teamId &&
+        (!props.gameClass || !props.league || !props.group)
 
-  return (
-      <WidgetShell title="Rangliste" error={error} loading={!data}>
-          <TableRenderer
-              data={data}
-              className="su-mobile-ranking"
-          />
-      </WidgetShell>
-  )
+    const {
+        assignment,
+        loading: teamLoading,
+        error: teamError,
+    } = useTeamAssignment(
+        props.teamId,
+        props.season,
+        needsAssignment,
+    )
+
+    // Explizite Attribute haben immer Vorrang
+    const gameClass = props.gameClass || assignment?.gameClass
+    const league = props.league || assignment?.league
+    const group = props.group || assignment?.group
+
+    // Bei automatischer Zuordnung auf das Ergebnis warten.
+    // Bestehende Aufrufe ohne team-id bleiben unverändert.
+    const enabled =
+        !needsAssignment ||
+        (!teamLoading && !teamError && !!assignment)
+
+    const { data, error } = useSwissData<SwissTableResponse>(
+        '/rankings',
+        {
+            season: props.season,
+            league: league,
+            game_class: gameClass,
+            group: group,
+            view: props.view || 'full',
+        },
+        enabled,
+    )
+
+    const combinedError = teamError || error
+
+    return (
+        <WidgetShell
+            title="Rangliste"
+            error={combinedError}
+            loading={!combinedError && (teamLoading || !data)}
+        >
+            <TableRenderer
+                data={data}
+                className="su-mobile-ranking"
+            />
+        </WidgetShell>
+    )
 }
 
 export function UnihoMobiliarTopscorer(props: {
