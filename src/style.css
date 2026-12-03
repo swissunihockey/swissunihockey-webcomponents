@@ -622,3 +622,15 @@
     min-height: 26px;
   }
 }
+/* Optional vertical Mobiliar layout */
+.mobi-high-vertical { background: #df2026; color: white; padding: 24px; }
+.mobi-high-vertical .mobi-high-simple__headline { background: transparent; }
+.mobi-high-vertical .mobi-high-simple__list { grid-template-columns: 1fr; }
+.mobi-high-vertical .mobi-high-simple__item { display: flex; flex-direction: column; text-align: center; background: transparent; border: 0; box-shadow: none; padding: 16px 0; }
+.mobi-high-vertical .mobi-high-simple__image img { width: min(225px, 100%); height: auto; aspect-ratio: 1; object-fit: cover; }
+.mobi-high-vertical .mobi-high-simple__info p, .mobi-high-vertical .mobi-high-simple__points strong { color: white; }
+.mobi-high-vertical .mobi-high-simple__points { text-align: center; }
+.mobi-high-vertical .mobi-high-simple__image { width: 100%; max-width: 225px; }
+.mobi-high-vertical .mobi-high-simple__info h3,
+.mobi-high-vertical .mobi-high-simple__points span { color: white; }
+.mobi-high-vertical .mobi-high-simple__list { min-width: 0; }

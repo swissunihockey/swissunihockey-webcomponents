@@ -65,7 +65,7 @@ function parsePlayers(data?: SwissTableResponse): Player[] {
     return players
 }
 
-export function MobiliarTopscorerRenderer({ data }: { data?: SwissTableResponse }) {
+export function MobiliarTopscorerRenderer({ data, viewType }: { data?: SwissTableResponse; viewType?: string }) {
     const players = parsePlayers(data)
 
     if (!players.length) {
@@ -73,7 +73,7 @@ export function MobiliarTopscorerRenderer({ data }: { data?: SwissTableResponse 
     }
 
     return (
-        <div className="mobi-high-simple">
+        <div className={`mobi-high-simple${viewType === 'vertical' ? ' mobi-high-vertical' : ''}`}>
             <div className="mobi-high-simple__headline">
                 <img
                     className="mobi-high-simple__headline-logo"

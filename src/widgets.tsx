@@ -418,7 +418,7 @@ export function UnihoMobiliarTopscorer(props: {
 
     return (
         <WidgetShell title="" error={error} loading={!data}>
-            <MobiliarTopscorerRenderer data={data} />
+            <MobiliarTopscorerRenderer data={data} viewType={props.viewType} />
         </WidgetShell>
     )
 }
