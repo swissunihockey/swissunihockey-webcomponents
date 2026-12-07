@@ -674,3 +674,11 @@
 .mobi-high-vertical .mobi-high-simple__info { width: 100%; overflow-wrap: anywhere; }
 .mobi-high-vertical .mobi-high-simple__info h3 { font-size: clamp(12px, 3vw, 24px); }
 .mobi-high-vertical .mobi-high-simple__points { white-space: normal; overflow-wrap: anywhere; }
+
+/* Mobiliar-Logo in vertikaler Ansicht */
+.mobi-high-vertical .mobi-high-simple__headline-logo {
+  height: 70px !important;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
