@@ -3,6 +3,7 @@
 <br>
 
 ## Inhaltsverzeichnis
+0. WordPress-Plugin installieren (empfohlen für WordPress-Webseiten)
 1. Dateien auf Website/Webserver hochladen (JavaScript- und CSS-Dateien)
 2. Web Components auf der Webseite aktivieren
 3. Benötigte IDs finden
@@ -18,6 +19,42 @@
 <br>
 
 
+## **0. WordPress-Plugin installieren (empfohlen für WordPress-Webseiten)**
+
+Für WordPress-Webseiten steht neu das Plugin **Swissunihockey Web Components** zur Verfügung. Die JavaScript- und CSS-Dateien sind bereits im Plugin enthalten und müssen nicht mehr manuell hochgeladen oder eingebunden werden.
+
+**Installation in WordPress**
+1. Melden Sie sich im WordPress-Backend an.
+2. Öffnen Sie Plugins → Neues Plugin hinzufügen.
+3. Suchen Sie nach **Swissunihockey Web Components**.
+4. Klicken Sie auf «Jetzt installieren» und anschliessend auf «Aktivieren».
+
+**Plugin-Einstellungen (Standardsaison und Theme-Kompatibilität)**
+1. Öffnen Sie im WordPress-Backend Einstellungen → Swissunihockey.
+2. Tragen Sie unter **Standardsaison** das Startjahr der gewünschten Saison ein (z. B. 2026 für die Saison 2026/2027). Lassen Sie das Feld leer, wird die Saison automatisch bestimmt und jeweils im Juli gewechselt.
+3. Aktivieren Sie unter **Theme-Kompatibilität** das Häkchen «Swissunihockey- und Shortcode-Block zusätzlich erlauben». Dadurch werden die Blöcke auch bei vielen Themes mit eingeschränkter Blockauswahl verfügbar.
+4. Klicken Sie auf «Änderungen speichern».
+
+Die Standardsaison wird automatisch verwendet, wenn im jeweiligen Block keine Saison angegeben ist. Eine abweichende Saison kann weiterhin direkt im Block eingetragen werden.
+
+**Web Components auf einer Seite einbetten**
+1. Öffnen Sie die gewünschte Seite im WordPress-Block-Editor.
+2. Fügen Sie über das Plus-Zeichen (+) einen neuen Block hinzu.
+3. Suchen Sie nach **Swissunihockey Web Components** und wählen Sie diesen Block aus.
+4. Wählen Sie die gewünschte Web Component aus (z. B. Rangliste, Teamspiele oder Mobiliar Topscorer).
+5. Tragen Sie die benötigten IDs ein (siehe Punkt 3). Das Feld Saison kann leer bleiben, wenn die Standardsaison verwendet werden soll.
+6. Speichern oder veröffentlichen Sie die Seite.
+
+Für jede weitere Web Component kann ein zusätzlicher Block eingefügt werden. Falls der Block-Editor nicht zur Verfügung steht, können die Web Components auch per Shortcode eingebunden werden.
+
+Weitere Informationen zum Plugin und zu den Shortcodes finden Sie hier:
+https://github.com/swissunihockey/SwissunihockeyWordpressPlugin
+
+Bei Verwendung des Plugins können Sie die Punkte 1 und 2 überspringen. Für Webseiten ohne WordPress oder eine manuelle Einbindung gelten weiterhin die folgenden Schritte.
+
+<br>
+<br>
+
 ## **1.	Dateien auf Website/Webserver hochladen (JavaScript und CSS files)**
 
 Sie haben zwei Dateien erhalten:
@@ -26,7 +63,7 @@ Sie haben zwei Dateien erhalten:
 
 Diese beiden Dateien müssen auf Ihre Webseite hochgeladen werden. Sie finden die Dateien in diesem Projekt mit den Namen "swissunihockey-webcomponents.css" und "swissunihockey-webcomponents.js".
 
-**Beispiel WordPress**
+**Beispiel WordPress (nur bei manueller Einbindung ohne Plugin)**
 1.	Melden Sie sich im WordPress-Backend an.
 2.	Öffnen Sie Medien → Mediathek.
       ![img.png](img.png)
